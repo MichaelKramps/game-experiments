@@ -1,0 +1,117 @@
+/* Window chrome, desktop and colors come from the site shell (../os/os.css);
+   this file only lays out the terminal's contents. Adapted from
+   diff-guess-key/style.css. */
+:root {
+  --bg: var(--t-bg);
+  --fg: var(--t-fg);
+  --dim: var(--t-dim);
+  --faint: var(--t-faint);
+  --warn: var(--t-warn);
+  --bad: var(--t-bad);
+  --good: var(--t-ok);
+}
+
+#term {
+  min-width: 460px;
+  min-height: 320px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+}
+
+#status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--faint);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+}
+
+#hints {
+  padding-top: 4px;
+  margin-top: 8px;
+  border-top: 1px solid var(--faint);
+  color: var(--dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+#hints button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+#hints button:hover { color: var(--fg); }
+
+.line { white-space: pre-wrap; }
+.dim { color: var(--dim); }
+.warn { color: var(--warn); }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+.gap { height: 1em; }
+
+/* the letters, as keys you can click */
+.letters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tile {
+  min-width: 3ch;
+  padding: 1px 6px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--dim);
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+.tile:hover { border-color: var(--fg); }
+
+/* the blanks: one row per word length */
+.slots { display: grid; gap: 4px; }
+.slot-row { display: grid; grid-template-columns: 2ch 1fr; gap: 1.5ch; align-items: baseline; }
+.slot-words { display: flex; flex-wrap: wrap; gap: 2px 2ch; }
+.slot { white-space: pre; letter-spacing: 0.08em; }
+.slot.blank { color: var(--dim); opacity: 0.55; }
+.slot.part { color: var(--fg); opacity: 1; }
+.slot.found { color: var(--fg); }
+.slot.hinted { text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
+.slot.missed { color: var(--dim); }
+.slot.fresh { color: var(--good); animation: fw-pop 0.8s ease-out; }
+@keyframes fw-pop { from { background: color-mix(in srgb, var(--good) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .slot.fresh { animation: none; } }
+
+.prompt { display: flex; align-items: baseline; gap: 1ch; margin-top: 4px; }
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  outline: none;
+  caret-color: var(--fg);
+  text-transform: uppercase;
+}
+
+/* Phones: the shell makes the window fill the screen. */
+[data-os='phone'] #term { min-width: 0; min-height: 0; }
+[data-os='phone'] .tile { font-size: 20px; padding: 4px 8px; }

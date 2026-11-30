@@ -34,11 +34,11 @@ Every site page **and** every listed game shows the same desktop icons:
   - Since 2026-11-18 the games are a folder tree: **Games** › **Free Games** › folders. The page opens on **Free Games** (no hash); `#games` is the top level, which holds only Free Games for now. Up goes to the parent folder, the path shows parents as links, and the sidebar lists Free Games with its folders indented under it.
   - Since 2026-11-25 Free Games has two kinds of folder (Kramps's call), so a game can be in two folders:
     - **Kramps Games** (`#kramps`): the originals, diff guess key and Ctrl+Alt+Deal (`ctrl-alt-deal/`).
-    - **Classic Games** (`#classic`): every classic game reskinned as work: Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search, Yacht, Spades, The Landlord's Game, Solitaire, FreeCell and Spider Solitaire.
+    - **Classic Games** (`#classic`): every classic game reskinned as work: Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search, Yacht, Spades, The Landlord's Game, Solitaire, FreeCell, Spider Solitaire and find words.
     - Then one folder per app the game is played in, each game in exactly one of these:
       - **Spreadsheet Games** (`/spreadsheet-games/`, its own page, see below): Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search.
       - **Multi-Window Games** (`#multi`): Ctrl+Alt+Deal, Yacht (`spreadsheet-games/yacht/`, dice in a Files window plus a spreadsheet score sheet) Spades (`spreadsheet-games/spades/`, cards in a Files window plus a spreadsheet scorecard) and The Landlord's Game (`spreadsheet-games/landlords-game/`, a spreadsheet board plus a Properties window). Card games built like Spades go here too. Yacht, Spades and The Landlord's Game keep their `/spreadsheet-games/` URLs.
-      - **Terminal Games** (`/terminal-games/`, its own page, like the Spreadsheet Games hub): diff guess key.
+      - **Terminal Games** (`/terminal-games/`, its own page, like the Spreadsheet Games hub): diff guess key and find words (`find-words/`).
       - **Task Board Games** (`#taskboard`): Solitaire (`solitaire/`) FreeCell (`freecell/`) and Spider Solitaire (`spider-solitaire/`), which both share Solitaire's stylesheet.
     - A new game goes in Kramps Games or Classic Games, plus its app folder. In `os/games.js` the app folders hold the game entries, and Kramps/Classic pick them by name.
     - Each game has its own `DESIGN.md`. Spreadsheet games live under `/spreadsheet-games/<game>/` (see `SEO_PLAN.md`).

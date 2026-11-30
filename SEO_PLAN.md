@@ -63,7 +63,14 @@ Takeaways:
 
 ### Next games (picked by Kramps 2026-11-24)
 
-Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire, Checkers and The Landlord's Game (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
+**Plan (Kramps, 2026-11-30):** get the game list to a healthy size, then pause on new games and iterate on the existing games' UIs while watching traffic and user behavior. Before the pause:
+- the world-conquest game, plus the card games below as task board games;
+- 2 or 3 more terminal games, all word games: find words (the word twister, built 2026-11-30) and the typing test are chosen; Letter Groups (`letter-groups/`, built but not on the site) could be the third;
+- possibly another custom game or two.
+
+Salvo, Backgammon and Crazy Eights were removed from the list the same day.
+
+Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire, Checkers and The Landlord's Game (2026-11-30); the rest aren't ordered yet. The quickest builds were Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Of what's left, the world-conquest game is the biggest. None of the keywords have been checked yet.
 
 | Game | Known as (descriptive SEO text only) | Disguise idea | Keywords to check |
 |---|---|---|---|
@@ -71,17 +78,16 @@ Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails).
 | **Checkers** (built 2026-11-30 at `/spreadsheet-games/checkers/`, American rules) | Draughts | Spreadsheet | checkers in excel, checkers at work, checkers no ads |
 | **Reversi** (built 2026-11-25 at `/spreadsheet-games/reversi/`) | Othello (trademark of MegaHouse) | Spreadsheet | reversi in excel, othello in excel, reversi no ads |
 | **Four in a Row** (built 2026-11-24 at `/spreadsheet-games/four-in-a-row/`) | Connect Four (Hasbro) | Spreadsheet | connect four in excel, four in a row game, connect 4 at work |
-| Salvo | Battleship (Hasbro) | Spreadsheet with two working sheet tabs (your fleet / their fleet) | battleship in excel, battleship spreadsheet, battleship at work |
-| Backgammon | — | Dice files (from Yacht) + board | backgammon in excel, backgammon at work, backgammon no ads |
 | **Mancala** (built 2026-11-24 at `/spreadsheet-games/mancala/`) | Kalah (avoid that name) | Spreadsheet row | mancala in excel, mancala at work, mancala no ads |
 | **The Landlord's Game** (built 2026-11-30 at `/spreadsheet-games/landlords-game/`, office real estate theme) | Monopoly (Hasbro) | Spreadsheet board (ring + Ledger tab) + Properties window | monopoly in excel, monopoly spreadsheet, monopoly at work |
 | World-conquest game (added 2026-11-30; name to be decided, never "Risk") | Risk (Hasbro) | To be decided, e.g. a spreadsheet map of regions + a Properties/army window | risk in excel, risk game at work, risk game no ads, world conquest game |
-| Hearts | — | Cards as files | hearts at work, hearts no ads, hearts card game no download |
+| Hearts | — | Task board (decided 2026-11-30; was cards as files) | hearts at work, hearts no ads, hearts card game no download |
 | **Spades** (built 2026-11-24 at `/spreadsheet-games/spades/`) | — | Cards as files + spreadsheet scorecard | spades at work, spades no ads |
-| Gin Rummy | — | Cards as files | gin rummy at work, gin rummy no ads |
-| Cribbage | — | Cards as files + spreadsheet pegging | cribbage in excel, cribbage at work, cribbage no ads |
-| Euchre | — | Cards as files | euchre at work, euchre no ads |
-| Crazy Eights | Uno (Mattel) | Cards as files | crazy eights no ads, uno at work |
+| Gin Rummy | — | Task board (decided 2026-11-30; was cards as files) | gin rummy at work, gin rummy no ads |
+| Cribbage | — | Task board (decided 2026-11-30; was cards as files) | cribbage in excel, cribbage at work, cribbage no ads |
+| Euchre | — | Task board (decided 2026-11-30; was cards as files) | euchre at work, euchre no ads |
+| **find words** (built 2026-11-30 at `/find-words/`; the word twister, never "TextTwist") | TextTwist (GameHouse) | Terminal | text twist, word unscramble game, anagram game, word twist at work |
+| Typing test (added 2026-11-30; may become a Kramps original rather than a classic) | — | Terminal: typing commands and log lines | typing test, typing game, typing test at work, typing speed test no ads (very competitive) |
 | **Spider Solitaire** (built 2026-11-30 at `/spider-solitaire/`) | — | Task board, like Solitaire | spider solitaire at work, spider solitaire no ads (spider solitaire unblocked is 1K–10K, mostly students) |
 | **FreeCell** (built 2026-11-25 at `/freecell/`) | — | Task board | freecell at work, freecell no ads |
 

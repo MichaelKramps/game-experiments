@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>find words: Free Word Unscramble Game That Looks Like a Terminal</title>
+  <meta name="description" content="find words: a free word unscramble game in a window that looks like a terminal. Make as many words as you can from 6 or 7 letters, a TextTwist-style anagram game. Untimed, no ads, no sign up.">
+  <link rel="canonical" href="https://kramps.games/find-words/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kramps Games">
+  <meta property="og:title" content="find words: Free Word Unscramble Game That Looks Like a Terminal">
+  <meta property="og:description" content="Make words from 6 or 7 scrambled letters, in a terminal window. A game that looks like work.">
+  <meta property="og:url" content="https://kramps.games/find-words/">
+  <script src="../os/os.js"></script>
+  <link rel="stylesheet" href="../os/os.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Read by search engines and screen readers; hidden so the tab and window keep the disguise. -->
+  <header class="sr-only">
+    <h1>find words: a word unscramble game that looks like a terminal</h1>
+    <p>Make as many words as you can from 6 or 7 scrambled letters. Every word needs 3 letters or more and can use each letter once. The blanks show how many words of each length there are to find. Find a word that uses every letter to unlock the next puzzle, or give up to see the answers.</p>
+    <ul>
+      <li>Longer words score more points: 1 for 3 letters up to 10 for 7 letters. Real words that aren't on the list count as bonus words.</li>
+      <li>Shuffle the letters as often as you like. A hint shows the next letter of a word you haven't found, for half its points.</li>
+      <li>Puzzles are numbered, so you can replay or share one. There's no timer.</li>
+    </ul>
+    <p>A free TextTwist-style anagram game. TextTwist is a trademark of GameHouse; find words is not affiliated with it. Word lists from SCOWL.</p>
+    <p>More <a href="/terminal-games/">terminal games</a>: <a href="/diff-guess-key/">diff guess key</a>, a word guessing game. Or play <a href="/spreadsheet-games/">spreadsheet games</a>, <a href="/solitaire/">Solitaire at work</a> and <a href="/ctrl-alt-deal/">Ctrl+Alt+Deal</a>. <a href="/">All games that look like work</a>.</p>
+  </header>
+  <div class="window" id="term" data-app="Terminal">
+    <div class="titlebar" id="titlebar">
+      <div class="lights"><span class="close"></span><span class="min"></span><span class="max"></span></div>
+      <div class="window-title" id="window-title">find words</div>
+    </div>
+    <div id="screen">
+      <header id="status"></header>
+      <main id="view"></main>
+      <footer id="hints"></footer>
+    </div>
+  </div>
+  <script src="words.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+  <script>KG.makeWindow(document.getElementById('term'), { minW: 460, minH: 320, storageKey: 'find-words-window' });</script>
+</body>
+</html>

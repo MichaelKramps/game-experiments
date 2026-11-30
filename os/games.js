@@ -47,6 +47,7 @@ const KGGames = (() => {
     title: 'Terminal Games: Free Games That Look Like a Terminal',
     games: [
       { name: 'diff guess key', href: '/diff-guess-key/', kind: 'Word deduction', desc: 'guess the 5 letter key before your tolerance runs out' },
+      { name: 'find words', href: '/find-words/', kind: 'Word unscramble', desc: 'make words from 6 or 7 scrambled letters, untimed' },
     ],
   };
   const TASKBOARD = {
@@ -64,7 +65,7 @@ const KGGames = (() => {
   const CLASSIC = {
     id: 'classic',
     name: 'Classic Games',
-    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers', 'Word Search', 'Yacht', 'Spades', "The Landlord's Game", 'Solitaire', 'FreeCell', 'Spider Solitaire'),
+    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers', 'Word Search', 'Yacht', 'Spades', "The Landlord's Game", 'Solitaire', 'FreeCell', 'Spider Solitaire', 'find words'),
   };
   const FREE = { id: '', name: 'Free Games', page: '/', title: 'Kramps Games: Games That Look Like Work', folders: [KRAMPS, CLASSIC, SPREADSHEET, MULTI, TERMINAL, TASKBOARD] };
   const ROOT = { id: 'games', name: 'Games', folders: [FREE] };
