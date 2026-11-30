@@ -63,12 +63,12 @@ Takeaways:
 
 ### Next games (picked by Kramps 2026-11-24)
 
-Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
+Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire and Checkers (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
 
 | Game | Known as (descriptive SEO text only) | Disguise idea | Keywords to check |
 |---|---|---|---|
 | **Word Search** (built 2026-11-24 at `/spreadsheet-games/word-search/`) | — | Spreadsheet | word search in excel, word search at work, word search no ads |
-| Checkers | Draughts | Spreadsheet | checkers in excel, checkers at work, checkers no ads |
+| **Checkers** (built 2026-11-30 at `/spreadsheet-games/checkers/`, American rules) | Draughts | Spreadsheet | checkers in excel, checkers at work, checkers no ads |
 | **Reversi** (built 2026-11-25 at `/spreadsheet-games/reversi/`) | Othello (trademark of MegaHouse) | Spreadsheet | reversi in excel, othello in excel, reversi no ads |
 | **Four in a Row** (built 2026-11-24 at `/spreadsheet-games/four-in-a-row/`) | Connect Four (Hasbro) | Spreadsheet | connect four in excel, four in a row game, connect 4 at work |
 | Salvo | Battleship (Hasbro) | Spreadsheet with two working sheet tabs (your fleet / their fleet) | battleship in excel, battleship spreadsheet, battleship at work |
@@ -96,7 +96,7 @@ Build the spreadsheet look once as a reusable shell inside the `os/` desktop (co
 - Each game page: unique title + meta description containing its target keyword, a short description of the game and how to play, links to the hub, sibling games, and at least one of the original games (diff guess key, Ctrl+Alt+Deal).
 - Add every new page to `sitemap.xml`.
 - Tab title: decided 2026-11-18 to use the keyword title as is ("Spreadsheet Minesweeper: Minesweeper That Looks Like Excel"), even though it shows in the tab. Revisit if it hurts the disguise; the fallback is a disguised title set after the first click (search engines don't click).
-- The hub `/spreadsheet-games/` was built 2026-11-25 (it replaced a 302 to `/#classic`): the home page's Files window opened to the Spreadsheet Games folder, with its own keyword title ("Spreadsheet Games: Free Games That Look Like Excel"), meta description mentioning "excel games", and a hidden header linking all 9 spreadsheet games. See `DESIGN.md` › Pages. Check the "excel games" results page and revisit the title once it has search data.
+- The hub `/spreadsheet-games/` was built 2026-11-25 (it replaced a 302 to `/#classic`): the home page's Files window opened to the Spreadsheet Games folder, with its own keyword title ("Spreadsheet Games: Free Games That Look Like Excel"), meta description mentioning "excel games", and a hidden header linking all 11 spreadsheet games. See `DESIGN.md` › Pages. Check the "excel games" results page and revisit the title once it has search data.
 
 ## SEO baseline (done 2026-11-18)
 
