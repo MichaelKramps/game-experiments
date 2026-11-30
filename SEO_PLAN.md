@@ -63,7 +63,7 @@ Takeaways:
 
 ### Next games (picked by Kramps 2026-11-24)
 
-Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire and Checkers (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
+Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire, Checkers and The Landlord's Game (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
 
 | Game | Known as (descriptive SEO text only) | Disguise idea | Keywords to check |
 |---|---|---|---|
@@ -74,7 +74,8 @@ Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails).
 | Salvo | Battleship (Hasbro) | Spreadsheet with two working sheet tabs (your fleet / their fleet) | battleship in excel, battleship spreadsheet, battleship at work |
 | Backgammon | — | Dice files (from Yacht) + board | backgammon in excel, backgammon at work, backgammon no ads |
 | **Mancala** (built 2026-11-24 at `/spreadsheet-games/mancala/`) | Kalah (avoid that name) | Spreadsheet row | mancala in excel, mancala at work, mancala no ads |
-| The Landlord's Game | Monopoly (Hasbro) | Property spreadsheet + board | monopoly in excel, monopoly spreadsheet, monopoly at work |
+| **The Landlord's Game** (built 2026-11-30 at `/spreadsheet-games/landlords-game/`, office real estate theme) | Monopoly (Hasbro) | Spreadsheet board (ring + Ledger tab) + Properties window | monopoly in excel, monopoly spreadsheet, monopoly at work |
+| World-conquest game (added 2026-11-30; name to be decided, never "Risk") | Risk (Hasbro) | To be decided, e.g. a spreadsheet map of regions + a Properties/army window | risk in excel, risk game at work, risk game no ads, world conquest game |
 | Hearts | — | Cards as files | hearts at work, hearts no ads, hearts card game no download |
 | **Spades** (built 2026-11-24 at `/spreadsheet-games/spades/`) | — | Cards as files + spreadsheet scorecard | spades at work, spades no ads |
 | Gin Rummy | — | Cards as files | gin rummy at work, gin rummy no ads |
@@ -84,7 +85,15 @@ Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails).
 | **Spider Solitaire** (built 2026-11-30 at `/spider-solitaire/`) | — | Task board, like Solitaire | spider solitaire at work, spider solitaire no ads (spider solitaire unblocked is 1K–10K, mostly students) |
 | **FreeCell** (built 2026-11-25 at `/freecell/`) | — | Task board | freecell at work, freecell no ads |
 
-The Landlord's Game is low risk only with our own board layout and property names: no "Chance"/"Community Chest" cards, no "GO" corner, no mascot or Monopoly look. Cut from the brainstorm: Nine Men's Morris, Dots and Boxes, Go, Bulls and Cows, L'Attaque, Nonograms, Calcudoku, Kakuro, Mahjong Solitaire, Lights Out. Skipped for legal risk or size: Risk, Clue, Scrabble, Boggle.
+The Landlord's Game is low risk only with our own board layout and property names: no "Chance"/"Community Chest" cards, no "GO" corner, no mascot or Monopoly look. Cut from the brainstorm: Nine Men's Morris, Dots and Boxes, Go, Bulls and Cows, L'Attaque, Nonograms, Calcudoku, Kakuro, Mahjong Solitaire, Lights Out. Skipped for legal risk or size: Clue, Scrabble, Boggle. (Risk was skipped too, then added on 2026-11-30 at Kramps's request.)
+
+The world-conquest game is medium risk, so it needs more distance than the classics. The mechanics are free to use: placing armies, dice battles, holding regions for bonuses, and trading cards in for reinforcements. These parts must be our own:
+- the map: not Risk's 42-territory world map with its 6 continents and connections;
+- region names and bonus values;
+- card designs;
+- the look, with no Risk-style board art.
+
+The name must not be "Risk", and "Risk" may only appear as descriptive SEO text with a not-affiliated line (like Monopoly on The Landlord's Game). Hasbro's 1959 Risk came from Albert Lamorisse's *La Conquête du Monde* (1957).
 
 Build the spreadsheet look once as a reusable shell inside the `os/` desktop (column letters, row numbers, formula bar, sheet tabs, selected-cell box, themed per OS setting), so game #1 is "shell + Minesweeper" and later games are mostly game logic.
 
@@ -96,7 +105,7 @@ Build the spreadsheet look once as a reusable shell inside the `os/` desktop (co
 - Each game page: unique title + meta description containing its target keyword, a short description of the game and how to play, links to the hub, sibling games, and at least one of the original games (diff guess key, Ctrl+Alt+Deal).
 - Add every new page to `sitemap.xml`.
 - Tab title: decided 2026-11-18 to use the keyword title as is ("Spreadsheet Minesweeper: Minesweeper That Looks Like Excel"), even though it shows in the tab. Revisit if it hurts the disguise; the fallback is a disguised title set after the first click (search engines don't click).
-- The hub `/spreadsheet-games/` was built 2026-11-25 (it replaced a 302 to `/#classic`): the home page's Files window opened to the Spreadsheet Games folder, with its own keyword title ("Spreadsheet Games: Free Games That Look Like Excel"), meta description mentioning "excel games", and a hidden header linking all 11 spreadsheet games. See `DESIGN.md` › Pages. Check the "excel games" results page and revisit the title once it has search data.
+- The hub `/spreadsheet-games/` was built 2026-11-25 (it replaced a 302 to `/#classic`): the home page's Files window opened to the Spreadsheet Games folder, with its own keyword title ("Spreadsheet Games: Free Games That Look Like Excel"), meta description mentioning "excel games", and a hidden header linking all 12 spreadsheet games (The Landlord's Game added 2026-11-30). See `DESIGN.md` › Pages. Check the "excel games" results page and revisit the title once it has search data.
 
 ## SEO baseline (done 2026-11-18)
 

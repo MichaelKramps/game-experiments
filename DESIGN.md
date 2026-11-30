@@ -20,7 +20,7 @@ Every site page **and** every listed game shows the same desktop icons:
 |---|---|
 | **Games** | Link to `index.html`, the home page (the games list) |
 | **About** | Link to `about.html` |
-| **New Games** | Not a link. Opens the email signup modal (see Email list) |
+| **Game Updates** | Not a link. Opens the email signup modal (see Email list). Labeled New Games until 2026-11-30 |
 | **Settings** | Not a link. Opens a settings modal |
 
 - Icons sit in a column on the desktop (right side on Quality). Windows are kept out of that column so the icons stay reachable.
@@ -34,10 +34,10 @@ Every site page **and** every listed game shows the same desktop icons:
   - Since 2026-11-18 the games are a folder tree: **Games** › **Free Games** › folders. The page opens on **Free Games** (no hash); `#games` is the top level, which holds only Free Games for now. Up goes to the parent folder, the path shows parents as links, and the sidebar lists Free Games with its folders indented under it.
   - Since 2026-11-25 Free Games has two kinds of folder (Kramps's call), so a game can be in two folders:
     - **Kramps Games** (`#kramps`): the originals, diff guess key and Ctrl+Alt+Deal (`ctrl-alt-deal/`).
-    - **Classic Games** (`#classic`): every classic game reskinned as work: Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search, Yacht, Spades, Solitaire, FreeCell and Spider Solitaire.
+    - **Classic Games** (`#classic`): every classic game reskinned as work: Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search, Yacht, Spades, The Landlord's Game, Solitaire, FreeCell and Spider Solitaire.
     - Then one folder per app the game is played in, each game in exactly one of these:
       - **Spreadsheet Games** (`/spreadsheet-games/`, its own page, see below): Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search.
-      - **Multi-Window Games** (`#multi`): Ctrl+Alt+Deal, Yacht (`spreadsheet-games/yacht/`, dice in a Files window plus a spreadsheet score sheet) and Spades (`spreadsheet-games/spades/`, cards in a Files window plus a spreadsheet scorecard). Card games built like Spades go here too. Yacht and Spades keep their `/spreadsheet-games/` URLs.
+      - **Multi-Window Games** (`#multi`): Ctrl+Alt+Deal, Yacht (`spreadsheet-games/yacht/`, dice in a Files window plus a spreadsheet score sheet) Spades (`spreadsheet-games/spades/`, cards in a Files window plus a spreadsheet scorecard) and The Landlord's Game (`spreadsheet-games/landlords-game/`, a spreadsheet board plus a Properties window). Card games built like Spades go here too. Yacht, Spades and The Landlord's Game keep their `/spreadsheet-games/` URLs.
       - **Terminal Games** (`/terminal-games/`, its own page, like the Spreadsheet Games hub): diff guess key.
       - **Task Board Games** (`#taskboard`): Solitaire (`solitaire/`) FreeCell (`freecell/`) and Spider Solitaire (`spider-solitaire/`), which both share Solitaire's stylesheet.
     - A new game goes in Kramps Games or Classic Games, plus its app folder. In `os/games.js` the app folders hold the game entries, and Kramps/Classic pick them by name.
@@ -46,7 +46,7 @@ Every site page **and** every listed game shows the same desktop icons:
   - **Opening a folder never loads a page** (Kramps's call, 2026-11-25): the window switches in place and the address changes with the History API, so Back/Forward work. Only a folder with its own page changes the path: Free Games is `/`, Spreadsheet Games is `/spreadsheet-games/` and Terminal Games is `/terminal-games/`. Every other folder is a hash on the page you're on (`/#classic` from the home page, `/spreadsheet-games/#classic` from the hub), and the tab title and canonical stay that page's. A folder with its own page named in a hash (`/#spreadsheet`) moves to its page with `replaceState`. Ctrl/Cmd-click still opens a new tab.
   - **Folder pages, for SEO:** Google ignores the hash, so only a folder with its own URL can rank. Spreadsheet Games ("spreadsheet games", "excel games") and Terminal Games ("terminal games", 100–1K searches; added 2026-11-25 at Kramps's request, while it has only diff guess key) have one. To add another: give the folder `page:` and `title:` in `os/games.js`, copy `terminal-games/index.html` with its own title, description, canonical, hidden header and static rows, and add it to `sitemap.xml`. Multi-Window, Task Board, Classic and Kramps Games stay hashes (no searches, or overlap with other pages).
   - **Spreadsheet Games hub (`spreadsheet-games/index.html`)**, since 2026-11-25: the same Files window opened to the Spreadsheet Games folder, with its own keyword `<title>`, meta description, canonical and hidden SEO header listing all 11 spreadsheet games (including Yacht and Spades) for "spreadsheet games" and "excel games". Every game page's hidden header links to it as "spreadsheet games that look like work". It replaced the old 302 from `/spreadsheet-games/` to `/#classic`.
-  - A game's icon in the list shows the app it's played in: a terminal by default, `icon: 'sheet'` for a spreadsheet (Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search), `icon: 'file'` for a file explorer, `icon: 'board'` for a task board (Solitaire, FreeCell, Spider Solitaire), and `icon: 'multi'` (two overlapping windows, added 2026-11-24) for a game played across more than one window/app (Ctrl+Alt+Deal: Account + Files; Yacht and Spades: Spreadsheet + Files).
+  - A game's icon in the list shows the app it's played in: a terminal by default, `icon: 'sheet'` for a spreadsheet (Minesweeper, Sudoku, 2048, Chess, Four in a Row, Mancala, Reversi, Checkers, Word Search), `icon: 'file'` for a file explorer, `icon: 'board'` for a task board (Solitaire, FreeCell, Spider Solitaire), and `icon: 'multi'` (two overlapping windows, added 2026-11-24) for a game played across more than one window/app (Ctrl+Alt+Deal: Account + Files; Yacht and Spades: Spreadsheet + Files; The Landlord's Game: Spreadsheet + Properties).
   - (Changed 2026-11-10: the Word Games, Deckbuilding Games and World of Evergreen folders were removed. Letter Groups and Jo's Discovery are now unlisted, and Jamie's Journal was renamed Kramps' Journal on the list.)
 - (Changed 2026-11-12: the Games page became the home page. The old home page's "Welcome" window and the Home desktop icon were removed; the Games icon now links to `/`. `games.html` was deleted and 301-redirected to `/`. A game, one folder down, highlights Games.)
 - **About (`about.html`)**: a desktop with a notepad window open holding the about text. Keep the current text minus the full-games/Google-login part (not built yet).
@@ -83,13 +83,13 @@ All modern-era. The desktop is a solid color for now.
 | Dark terminal | classic blue shell | dark gray | aubergine |
 | In-game shell | `PS C:\Users\jo>`, `dir`, `type`, backslash paths | zsh `jo@host ~ %` | bash `jo@host:~$` |
 
-- **Phone** (under 1080px wide): a generic layout for every OS: windows fill the screen, and Games/About/New Games/Settings sit in a bottom tab bar (slimmer in landscape on phones). The Settings window shows the theme and task board options, not the OS.
+- **Phone** (under 1080px wide): a generic layout for every OS: windows fill the screen, and Games/About/Game Updates/Settings sit in a bottom tab bar (slimmer in landscape on phones). The Settings window shows the theme and task board options, not the OS.
 
 ## Email list
 
 Live since 2026-11-12. This section covers the visitor-facing side. **How it works, how to query the list, and the plan for sending emails to it are all in `WEBSITE_INFRA_PLAN.md` → Phase 1.**
 
-- The **New Games** icon (envelope) opens a modal built into `os/os.js`: "Get an email when a new game is released, plus occasional updates on games still in the works." Games can open it with `KG.openSignup()`, e.g. from an end screen (none do yet).
+- The **Game Updates** icon (envelope; "New Games" until 2026-11-30) opens a modal built into `os/os.js`: "Get an email when a new game is released, plus occasional updates on games still in the works." Games can open it with `KG.openSignup()`, e.g. from an end screen (none do yet).
 - The New Games window and the unsubscribe page's window are draggable and resizable like other windows (`KG.makeWindow`; minimum 340×300 for the signup so its text always fits). On phones they keep the fixed phone layout.
 - The email is checked in the browser and again on the server. A Cloudflare Turnstile check runs invisibly unless it needs the visitor to click. After signing up, the modal shows "You're on the list!" on later visits (localStorage flag).
 - Signups go to `POST /api/subscribe` in the site's Worker (`src/`), which saves them to the D1 `subscribers` table with the page they signed up from (`source`) and sends a welcome email through Resend (subject "You're on the kramps.games email list"; text in `src/email.js`). The modal's wording and the email's wording differ on purpose; Kramps chose to keep the modal as is.

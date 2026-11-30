@@ -1,0 +1,299 @@
+/* The Landlord's Game: the Portfolio sheet's Board and Ledger tabs, the
+   Portfolio Properties panel and the trade dialog. The sheet chrome comes
+   from ../sheet.css and the window chrome from ../../os/; the properties
+   panel is adapted from ctrl-alt-deal/style.css (the Account window). */
+
+:root {
+  /* players: you, Birchwood LLC, Calder Group, Dunmore Trust */
+  --p0: #1f63d1;
+  --p1: #1d7f3a;
+  --p2: #c2540a;
+  --p3: #7d3cc2;
+  /* color groups */
+  --g-brown: #8a5a2b;
+  --g-lightblue: #4fb0e3;
+  --g-pink: #d0469c;
+  --g-orange: #ee8a12;
+  --g-red: #d23a32;
+  --g-yellow: #e2b714;
+  --g-green: #2f9a48;
+  --g-navy: #1f3f8f;
+  --g-depot: #6b7280;
+  --g-utility: #2a9d9a;
+  --good: #1a7f37;
+  --bad: #c4314b;
+  --cell-w: 78px;
+}
+[data-theme='dark'] {
+  --p0: #7fb0ff;
+  --p1: #7fd99a;
+  --p2: #ffab6b;
+  --p3: #c7a0ff;
+  --g-brown: #b98552;
+  --g-lightblue: #74c6f0;
+  --g-pink: #ef7cc0;
+  --g-orange: #f7a548;
+  --g-red: #f06a62;
+  --g-yellow: #f0cd4a;
+  --g-green: #5cc477;
+  --g-navy: #6f8fe0;
+  --g-depot: #a3a9b3;
+  --g-utility: #5ccbc7;
+  --good: #8fdc9a;
+  --bad: #ff8f8f;
+}
+
+.muted { color: var(--w-muted); }
+.p0 { --pc: var(--p0); }
+.p1 { --pc: var(--p1); }
+.p2 { --pc: var(--p2); }
+.p3 { --pc: var(--p3); }
+.g-brown { --gc: var(--g-brown); }
+.g-lightblue { --gc: var(--g-lightblue); }
+.g-pink { --gc: var(--g-pink); }
+.g-orange { --gc: var(--g-orange); }
+.g-red { --gc: var(--g-red); }
+.g-yellow { --gc: var(--g-yellow); }
+.g-green { --gc: var(--g-green); }
+.g-navy { --gc: var(--g-navy); }
+.g-depot { --gc: var(--g-depot); }
+.g-utility { --gc: var(--g-utility); }
+
+/* a player's color dot, before a name */
+.dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--pc); vertical-align: 0; }
+/* a group's color square */
+.chip { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--gc); vertical-align: -1px; }
+
+/* ---------------------------------------------------------------------------
+   Board tab: the 40 spaces round A1:K11, the activity log in the middle */
+
+.sheet-grid.t-board th,
+.sheet-grid.t-board td { width: var(--cell-w); min-width: var(--cell-w); }
+.sheet-grid.t-board tbody th { width: 40px; min-width: 40px; }
+.sheet-grid.t-board thead th:first-child { width: 40px; min-width: 40px; }
+.sheet-grid.t-board tbody tr { height: 44px; }
+.sheet-grid.t-board td { height: 44px; cursor: cell; }
+
+.sheet-grid td.sp {
+  position: relative;
+  padding: 3px 5px 2px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+  line-height: 1.25;
+}
+/* the group's color as a stripe along the top of the cell */
+.sheet-grid td.sp[class*='g-'] { box-shadow: inset 0 3px 0 var(--gc); padding-top: 5px; }
+.sheet-grid td.sp .nm { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.sheet-grid td.sp.k-card .nm,
+.sheet-grid td.sp.k-tax .nm { font-weight: 400; font-style: italic; color: var(--w-muted); }
+.sheet-grid td.sp.corner { background: var(--s-head); }
+.sheet-grid td.sp .ln { display: flex; align-items: center; gap: 3px; min-height: 16px; }
+.sheet-grid td.sp .price { color: var(--w-muted); font-size: 11px; }
+.sheet-grid td.sp .ow { color: var(--pc); font-weight: 700; }
+.sheet-grid td.sp .bld { color: var(--pc); font-size: 10px; letter-spacing: -1px; }
+.sheet-grid td.sp.mortgaged .nm { font-style: italic; color: var(--w-muted); }
+.sheet-grid td.sp .mort { color: var(--w-muted); font-size: 11px; font-style: italic; }
+.sheet-grid td.sp:has(.ow.p0) { background: color-mix(in srgb, var(--p0) 9%, transparent); }
+
+/* players on a space: filled circles with their initial */
+.tks { display: inline-flex; gap: 1px; margin-left: auto; }
+.tk {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--pc);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+[data-theme='dark'] .tk { color: #111111; }
+
+/* the middle: no gridlines, text runs across the empty cells */
+.sheet-grid td.mid { border-color: transparent; cursor: default; }
+.sheet-grid.t-board tr:nth-child(10) td.mid { border-bottom-color: var(--s-grid); }
+.sheet-grid td.mid.txt { position: relative; overflow: visible; }
+.sheet-grid td.mid .ov {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  max-width: calc(var(--cell-w) * 8.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  transform: translateY(-50%);
+}
+.sheet-grid td.mid.title .ov { font-size: 15px; font-weight: 600; }
+.sheet-grid td.mid.lab .ov { color: var(--w-muted); }
+.sheet-grid td.mid.head .ov { color: var(--w-fg); font-weight: 600; }
+.sheet-grid td.mid.old .ov { color: var(--w-muted); }
+.sheet-grid td.mid .dot { width: 7px; height: 7px; }
+
+/* a token that just arrived flashes, like a recalculated cell */
+@keyframes ll-pop { from { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--s-accent) 60%, transparent); } }
+.sheet-grid td.sp.pop { animation: ll-pop 0.7s ease-out; }
+.sheet-grid td.sel { box-shadow: inset 0 0 0 2px var(--s-accent); }
+.sheet-grid td.sp.sel[class*='g-'] { box-shadow: inset 0 3px 0 var(--gc), inset 0 0 0 2px var(--s-accent); }
+
+/* ---------------------------------------------------------------------------
+   Ledger tab: one row per space */
+
+.sheet-grid.t-ledger td { cursor: cell; padding: 0 6px; }
+.sheet-grid.t-ledger tr > :nth-child(2) { width: 36px; min-width: 36px; }
+.sheet-grid.t-ledger tr > :nth-child(3) { width: 170px; min-width: 170px; }
+.sheet-grid.t-ledger tr > :nth-child(4) { width: 90px; min-width: 90px; }
+.sheet-grid.t-ledger tr > :nth-child(5) { width: 64px; min-width: 64px; }
+.sheet-grid.t-ledger tr > :nth-child(6) { width: 118px; min-width: 118px; }
+.sheet-grid.t-ledger tr > :nth-child(7) { width: 72px; min-width: 72px; }
+.sheet-grid.t-ledger tr > :nth-child(8) { width: 72px; min-width: 72px; }
+.sheet-grid.t-ledger tr > :nth-child(9) { width: 80px; min-width: 80px; }
+.sheet-grid.t-ledger tr > :nth-child(10) { width: 70px; min-width: 70px; }
+.sheet-grid.t-ledger td.lh { font-weight: 600; text-align: left; background: var(--s-head); border-bottom-color: var(--w-muted); }
+.sheet-grid.t-ledger td.ln-num { text-align: right; }
+.sheet-grid.t-ledger td.ln-name,
+.sheet-grid.t-ledger td.ln-grp,
+.sheet-grid.t-ledger td.ln-own,
+.sheet-grid.t-ledger td.ln-txt,
+.sheet-grid.t-ledger td.ln-here { text-align: left; }
+.sheet-grid.t-ledger td.ln-name.stripe { box-shadow: inset 4px 0 0 var(--gc); padding-left: 10px; }
+.sheet-grid.t-ledger td.ln-name.mortgaged { font-style: italic; color: var(--w-muted); }
+.sheet-grid.t-ledger td.ln-own { color: var(--pc); font-weight: 600; }
+.sheet-grid.t-ledger td.ln-here .tk { margin-right: 2px; vertical-align: -3px; }
+
+/* ---------------------------------------------------------------------------
+   Portfolio Properties: a properties sheet */
+
+.props-win { font-size: 13px; }
+.acct { flex: 1; overflow: auto; padding: 14px 16px 16px; }
+.acct-sheet {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--w-line);
+}
+.acct-row { display: grid; grid-template-columns: 70px 1fr; align-items: baseline; gap: 10px; }
+.acct-label { color: var(--w-muted); }
+
+.acct-group { margin-bottom: 16px; }
+.acct-group h3 { margin-bottom: 6px; font-size: 12px; font-weight: 600; }
+[data-os='value'] .acct-group { margin-top: 18px; padding: 10px 12px 12px; border: 1px solid var(--w-line); border-radius: 4px; }
+[data-os='value'] .acct-group h3 { margin-top: -18px; margin-bottom: 8px; width: max-content; max-width: 100%; padding: 0 4px; background: var(--w-bg); font-weight: 400; }
+[data-os='quality'] .acct-group h3 { color: var(--w-muted); font-size: 11px; }
+[data-os='power'] .acct-group h3 { font-weight: 700; }
+.acct-group p { margin-bottom: 6px; line-height: 1.45; }
+.acct-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.kg-btn:disabled { opacity: 0.5; cursor: default; filter: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.acts .kg-btn { padding: 4px 12px; font-size: 12.5px; }
+
+/* Now: what's happening, with this turn's events */
+.now .events { margin: 0 0 6px; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; }
+.now .events li { padding: 2px 0; color: var(--w-muted); }
+.now .events li:last-child { color: var(--w-fg); }
+.offer { display: grid; grid-template-columns: 64px 1fr; gap: 4px 10px; margin: 6px 0; }
+.offer dt { color: var(--w-muted); }
+.standings { margin: 4px 0 6px; padding-left: 0; list-style: none; line-height: 1.6; }
+
+/* Since your last turn */
+.recap-you { font-size: 12.5px; }
+.recap-you .up { color: var(--good); font-weight: 600; }
+.recap-you .down { color: var(--bad); font-weight: 600; }
+.recap summary { color: var(--w-accent); font-size: 12px; cursor: pointer; }
+.recap details[open] summary { margin-bottom: 6px; }
+.recap-turn { margin-bottom: 6px; }
+.recap-who { font-size: 12px; }
+.recap-turn ul { margin: 2px 0 0 13px; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; color: var(--w-muted); }
+.recap-turn li.you { color: var(--w-fg); font-weight: 600; }
+
+.paytable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.paytable th, .paytable td { padding: 3px 6px; text-align: right; font-weight: 400; }
+.paytable th[scope='row'], .paytable thead th:first-child { text-align: left; }
+.paytable thead th { color: var(--w-muted); font-size: 11.5px; border-bottom: 1px solid var(--w-line); }
+.paytable tbody tr:nth-child(even) { background: rgba(127, 127, 127, 0.06); }
+.paytable tr.last { box-shadow: inset 3px 0 0 var(--w-accent); }
+.paytable tr.last th[scope='row'], .paytable tr.last td { font-weight: 600; }
+.players tr.out th, .players tr.out td { color: var(--w-muted); text-decoration: line-through; }
+.players .flag { margin-left: 5px; padding: 0 4px; border: 1px solid var(--w-line); border-radius: 3px; color: var(--w-muted); font-size: 10px; }
+.rents { margin-top: 4px; }
+
+/* ---------------------------------------------------------------------------
+   Trade dialog */
+
+.trade-dlg { display: flex; flex-direction: column; width: min(620px, 100%); }
+.trade-body { overflow: auto; padding: 14px 18px 4px; }
+.t-with { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-weight: 600; }
+.t-with select, .t-cash input {
+  padding: 3px 6px;
+  border: 1px solid var(--w-line);
+  border-radius: 4px;
+  background: var(--w-bg);
+  color: var(--w-fg);
+  font: inherit;
+}
+.t-note { margin: -4px 0 12px; color: var(--w-muted); font-size: 12.5px; line-height: 1.45; }
+.trade-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.trade-cols fieldset { min-width: 0; margin: 0; padding: 8px 10px 10px; border: 1px solid var(--w-line); border-radius: 6px; }
+.trade-cols legend { padding: 0 4px; font-weight: 600; }
+.t-list { max-height: 240px; overflow: auto; margin-bottom: 8px; }
+.t-prop { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12.5px; cursor: pointer; }
+.t-prop .muted { margin-left: auto; font-size: 11.5px; }
+.t-prop.off { opacity: 0.5; cursor: default; }
+.t-prop .chip { margin-right: 0; }
+.t-cash { display: flex; align-items: center; gap: 4px; font-size: 12.5px; }
+.t-cash input { width: 96px; }
+.t-msg { min-height: 1.4em; margin: 10px 0 4px; color: var(--w-muted); font-size: 12.5px; line-height: 1.45; }
+.t-msg b { color: var(--w-fg); }
+.trade-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 18px 14px; }
+@media (max-width: 560px) {
+  .trade-cols { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-grid td.sp.pop { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Phones: one window at a time, switched with tabs along the top */
+
+.screen-tabs { display: none; }
+
+[data-os='phone'] .screen-tabs {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  height: 48px;
+  padding: 6px 12px;
+  background: var(--w-chrome);
+  border-bottom: 1px solid var(--w-line);
+}
+[data-os='phone'] .screen-tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--w-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-os='phone'] .screen-tabs button[aria-selected='true'] { background: var(--w-select); color: var(--w-fg); }
+[data-os='phone'] .window.sheet-win,
+[data-os='phone'] .window.props-win { inset: 48px 0 var(--tabbar-h, 64px) 0; }
+[data-os='phone'] .window.sheet-win .titlebar,
+[data-os='phone'] .window.props-win .titlebar { display: none; }
+[data-os='phone'] .window:not(.on-screen):not(.kg-dialog) { display: none; }
+[data-os='phone'] { --cell-w: 70px; }
+[data-os='phone'] .acts .kg-btn { width: auto; padding: 6px 12px; font-size: 13px; }
+
+/* Every game button shows the pointer on hover (the shell's OS-style buttons default to the arrow) */
+.window button:not(:disabled),
+.screen-tabs button,
+.t-prop:not(.off) { cursor: pointer; }

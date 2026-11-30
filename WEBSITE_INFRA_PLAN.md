@@ -23,7 +23,7 @@ A key mechanical detail: the repo currently has **no `"main"` field** in `wrangl
 ### How it works now
 
 **Signup**
-- A **New Games** desktop icon (envelope) on every page and listed game opens a modal built into the site shell (`os/os.js`, `buildSignup()`). Its copy: "Get an email when a new game is released, plus occasional updates on games still in the works." Kramps chose to keep this wording even though the welcome email words it differently.
+- A **Game Updates** desktop icon (envelope; "New Games" until 2026-11-30) on every page and listed game opens a modal built into the site shell (`os/os.js`, `buildSignup()`). Its copy: "Get an email when a new game is released, plus occasional updates on games still in the works." Kramps chose to keep this wording even though the welcome email words it differently.
 - Games can open the modal with `KG.openSignup()`, e.g. from an end screen. None do yet.
 - The browser checks the email format, then sends `{ email, source, token, website }` to `POST /api/subscribe`. `source` is the page path, plus `?ref=` if present.
 - Bot protection:

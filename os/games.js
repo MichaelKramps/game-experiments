@@ -37,6 +37,7 @@ const KGGames = (() => {
       { name: 'Ctrl+Alt+Deal', href: '/ctrl-alt-deal/', kind: 'Deckbuilder', icon: 'multi', desc: 'edit your deck of cards to make stronger hands and earn more money' },
       { name: 'Yacht', href: '/spreadsheet-games/yacht/', kind: 'Dice game', icon: 'multi', desc: 'roll five dice and fill the score sheet in 13 turns' },
       { name: 'Spades', href: '/spreadsheet-games/spades/', kind: 'Card game', icon: 'multi', desc: 'partner with the computer, bid, and take tricks to 500' },
+      { name: "The Landlord's Game", href: '/spreadsheet-games/landlords-game/', kind: 'Board game', icon: 'multi', desc: 'buy, build and trade office buildings against 3 computer players' },
     ],
   };
   const TERMINAL = {
@@ -63,7 +64,7 @@ const KGGames = (() => {
   const CLASSIC = {
     id: 'classic',
     name: 'Classic Games',
-    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers', 'Word Search', 'Yacht', 'Spades', 'Solitaire', 'FreeCell', 'Spider Solitaire'),
+    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers', 'Word Search', 'Yacht', 'Spades', "The Landlord's Game", 'Solitaire', 'FreeCell', 'Spider Solitaire'),
   };
   const FREE = { id: '', name: 'Free Games', page: '/', title: 'Kramps Games: Games That Look Like Work', folders: [KRAMPS, CLASSIC, SPREADSHEET, MULTI, TERMINAL, TASKBOARD] };
   const ROOT = { id: 'games', name: 'Games', folders: [FREE] };
