@@ -53,6 +53,7 @@ const KGGames = (() => {
     games: [
       { name: 'Solitaire', href: '/solitaire/', kind: 'Card game', icon: 'board', desc: 'Klondike solitaire on a task board, draw 3 or draw 1' },
       { name: 'FreeCell', href: '/freecell/', kind: 'Card game', icon: 'board', desc: 'FreeCell solitaire on a task board, deals numbered 1 to 32000' },
+      { name: 'Spider Solitaire', href: '/spider-solitaire/', kind: 'Card game', icon: 'board', desc: 'Spider Solitaire on a task board, 1, 2 or 4 suits' },
     ],
   };
   const ALL = [...SPREADSHEET.games, ...MULTI.games, ...TERMINAL.games, ...TASKBOARD.games];
@@ -61,7 +62,7 @@ const KGGames = (() => {
   const CLASSIC = {
     id: 'classic',
     name: 'Classic Games',
-    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Word Search', 'Yacht', 'Spades', 'Solitaire', 'FreeCell'),
+    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Word Search', 'Yacht', 'Spades', 'Solitaire', 'FreeCell', 'Spider Solitaire'),
   };
   const FREE = { id: '', name: 'Free Games', page: '/', title: 'Kramps Games: Games That Look Like Work', folders: [KRAMPS, CLASSIC, SPREADSHEET, MULTI, TERMINAL, TASKBOARD] };
   const ROOT = { id: 'games', name: 'Games', folders: [FREE] };

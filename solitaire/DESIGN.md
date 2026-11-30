@@ -35,7 +35,7 @@ Klondike solitaire on a task board, at `/solitaire/`. Listed on the home page in
 
 ## Shared with FreeCell
 
-`freecell/` (built 2026-11-25) links this folder's `style.css` for the whole task board look and only overrides what differs (8 lists per row, one-line tickets). A change to `style.css` here changes FreeCell too, so check both.
+`freecell/` (built 2026-11-25) and `spider-solitaire/` (built 2026-11-30) link this folder's `style.css` for the whole task board look and only overrides what differs (8 lists per row, one-line tickets). A change to `style.css` here changes FreeCell and Spider Solitaire too, so check all three.
 
 ## Saving
 

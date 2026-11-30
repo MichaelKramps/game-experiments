@@ -1,0 +1,49 @@
+/* Spider Solitaire on the task board. The board, lists and card tickets come
+   from ../solitaire/style.css (shared look); this file only changes what
+   differs: 10 lists per row, one-line tickets, slim face-down cards and the
+   Deck you click to deal. */
+
+.tb-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+
+/* One-line tickets: the colored edge and code carry the suit color. */
+.tb-card,
+.tb-empty { height: 34px; }
+.tb-card { padding: 0 8px 0 9px; display: flex; align-items: center; }
+.tb-card-meta { display: none; }
+.tb-card-line { min-width: 0; }
+
+/* the Deck: a face-down ticket that deals 10 cards */
+.tb-stock .tb-cards { cursor: pointer; }
+.tb-stock:not(.spent):hover { border-color: var(--tb-accent); }
+.tb-stock.spent .tb-cards { cursor: default; }
+.tb-stock .tb-deck-text { white-space: nowrap; }
+
+/* the deal number box, styled like the toolbar's selects */
+.tb-pick input {
+  width: 4.6em;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--w-btn-border);
+  border-radius: 4px;
+  background: var(--w-bg);
+  color: var(--w-fg);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.tb-pick input:focus { outline: 2px solid var(--tb-accent); outline-offset: -1px; }
+
+/* a full run arriving on a Done list */
+@keyframes sp-home { from { transform: scale(1.12); } }
+.tb-done .tb-card.arrived { animation: sp-home 0.16s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .tb-done .tb-card.arrived { animation: none; }
+}
+
+[data-os='phone'] .tb-card,
+[data-os='phone'] .tb-empty { height: 30px; }
+[data-os='phone'] .tb-card { padding: 0 1px 0 3px; font-size: 10.5px; }
+[data-os='phone'] .tb-row { gap: 2px; }
+[data-os='phone'] .tb-cards { margin: 0 2px 4px; }
+[data-os='phone'] .tb-list-head { padding: 5px 2px; }
+[data-os='phone'] .tb-pick input { height: 32px; }

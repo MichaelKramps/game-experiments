@@ -63,7 +63,7 @@ Takeaways:
 
 ### Next games (picked by Kramps 2026-11-24)
 
-Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), and Reversi and FreeCell (2026-11-25); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
+Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails). Word Search, Spades, Four in a Row and Mancala are built (2026-11-24), Reversi and FreeCell (2026-11-25), and Spider Solitaire (2026-11-30); the rest aren't ordered yet. The quickest builds are Reversi, Checkers, Four in a Row, Spider and FreeCell (they reuse Chess, Solitaire or have simple computer opponents). Backgammon and The Landlord's Game are the biggest. None of the keywords have been checked yet.
 
 | Game | Known as (descriptive SEO text only) | Disguise idea | Keywords to check |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Chosen from a brainstorm of no/low lawsuit-risk classics (see Legal guardrails).
 | Cribbage | — | Cards as files + spreadsheet pegging | cribbage in excel, cribbage at work, cribbage no ads |
 | Euchre | — | Cards as files | euchre at work, euchre no ads |
 | Crazy Eights | Uno (Mattel) | Cards as files | crazy eights no ads, uno at work |
-| Spider Solitaire | — | Task board, like Solitaire | spider solitaire at work, spider solitaire no ads (spider solitaire unblocked is 1K–10K, mostly students) |
+| **Spider Solitaire** (built 2026-11-30 at `/spider-solitaire/`) | — | Task board, like Solitaire | spider solitaire at work, spider solitaire no ads (spider solitaire unblocked is 1K–10K, mostly students) |
 | **FreeCell** (built 2026-11-25 at `/freecell/`) | — | Task board | freecell at work, freecell no ads |
 
 The Landlord's Game is low risk only with our own board layout and property names: no "Chance"/"Community Chest" cards, no "GO" corner, no mascot or Monopoly look. Cut from the brainstorm: Nine Men's Morris, Dots and Boxes, Go, Bulls and Cows, L'Attaque, Nonograms, Calcudoku, Kakuro, Mahjong Solitaire, Lights Out. Skipped for legal risk or size: Risk, Clue, Scrabble, Boggle.
