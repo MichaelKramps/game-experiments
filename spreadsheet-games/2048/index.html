@@ -26,9 +26,9 @@
     <ul>
       <li>Use the arrow keys (or W A S D) to slide every number on the board. On a phone, swipe.</li>
       <li>Two equal numbers that slide into each other add up into one: 2 and 2 make 4, 4 and 4 make 8. A new number appears after every move.</li>
-      <li>You get one undo per game to take back a move.</li>
+      <li>Undo takes back your last move, one move at a time.</li>
       <li>Reach 2048 to win, then continue to go for a higher score, or start a new game.</li>
-      <li>Turn on Color scale to shade the numbers by size, like conditional formatting.</li>
+      <li>Color scale shades the numbers by size, like conditional formatting. Turn it off for a plain sheet.</li>
     </ul>
     <p>More <a href="/spreadsheet-games/">spreadsheet games that look like work</a>: <a href="/spreadsheet-games/minesweeper/">Spreadsheet Minesweeper</a>, <a href="/spreadsheet-games/sudoku/">Spreadsheet Sudoku</a>, <a href="/spreadsheet-games/chess/">Spreadsheet Chess</a>, <a href="/spreadsheet-games/word-search/">Spreadsheet Word Search</a>, <a href="/spreadsheet-games/yacht/">Yacht dice</a>, <a href="/spreadsheet-games/spades/">Spades at work</a>, <a href="/spreadsheet-games/four-in-a-row/">Spreadsheet Four in a Row</a>, <a href="/spreadsheet-games/mancala/">Spreadsheet Mancala</a>, <a href="/spreadsheet-games/reversi/">Spreadsheet Reversi</a>, <a href="/spreadsheet-games/checkers/">Spreadsheet Checkers</a>, <a href="/spreadsheet-games/landlords-game/">The Landlord's Game</a>, <a href="/solitaire/">Solitaire at work</a>, <a href="/freecell/">FreeCell at work</a> and <a href="/spider-solitaire/">Spider Solitaire at work</a>. Or try an original: <a href="/diff-guess-key/">diff guess key</a>, a word game that looks like a terminal, and <a href="/ctrl-alt-deal/">Ctrl+Alt+Deal</a>, a poker deckbuilder. <a href="/">All Kramps Games</a>.</p>
   </header>
@@ -43,7 +43,7 @@
     </div>
     <div class="sheet-tools">
       <button class="tool" type="button" id="new" title="New game (F2)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5h-10.5z"/><path d="M12 2.5V6h3.5"/></svg>New</button>
-      <button class="tool" type="button" id="undo" title="Undo your last move (1 per game, Ctrl+Z)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7.5a4.5 4.5 0 0 1 0 9H9"/></svg><span id="undo-label">Undo (1)</span></button>
+      <button class="tool" type="button" id="undo" title="Undo your last move (Ctrl+Z)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 4 8.5 7.5 12"/><path d="M4 8.5h7.5a4.5 4.5 0 0 1 0 9H9"/></svg><span id="undo-label">Undo</span></button>
       <button class="tool" type="button" id="scale" aria-pressed="false" title="Shade numbers by size, like conditional formatting"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1"/><path d="M3 7.7h14M3 12.3h14"/><path d="M3.5 3.5h13v4h-13z" fill="currentColor" stroke="none" opacity="0.35"/></svg>Color scale</button>
       <span class="sep deco-sep" aria-hidden="true"></span>
       <span class="deco" aria-hidden="true"><b>B</b></span><span class="deco" aria-hidden="true"><i>I</i></span><span class="deco" aria-hidden="true"><u>U</u></span>

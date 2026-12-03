@@ -35,25 +35,37 @@
   // g.cells: 16 numbers, 0 for empty, row by row. g.score. g.state: playing |
   // reached (hit 2048, waiting for New game or Continue) | over. g.kept: the
   // player chose Continue, so 2048 isn't announced again. g.prev: the board
-  // and score before the last move. g.undos: undos left this game (1).
+  // and score before the last move, or null once it's been undone (so you can't
+  // undo twice in a row). g.rng: the random generator's state, saved with the
+  // game and rolled back by undo, so redoing a move brings the same new tile.
+  // g.prev holds it too.
 
   let g;
   let best = read(`${KEY}-best`) || 0;
-  let scale = read(`${KEY}-scale`) === true; // the color scale look
+  let scale = read(`${KEY}-scale`) !== false; // the color scale look, on unless turned off
   let fresh = new Set(); // cells that just got a new tile (for the fade-in)
   let merged = new Set(); // cells that just merged
+
+  // mulberry32, kept in g.rng so the new tiles can be replayed after an undo.
+  function random() {
+    let t = (g.rng = (g.rng + 0x6d2b79f5) >>> 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const newSeed = () => (Math.random() * 4294967296) >>> 0;
 
   function spawn() {
     const empty = [];
     g.cells.forEach((v, i) => !v && empty.push(i));
     if (!empty.length) return;
-    const i = empty[Math.floor(Math.random() * empty.length)];
-    g.cells[i] = Math.random() < 0.9 ? 2 : 4;
+    const i = empty[Math.floor(random() * empty.length)];
+    g.cells[i] = random() < 0.9 ? 2 : 4;
     fresh.add(i);
   }
 
   function newGame() {
-    g = { cells: Array(N * N).fill(0), score: 0, state: 'playing', kept: false, prev: null, undos: 1 };
+    g = { cells: Array(N * N).fill(0), score: 0, state: 'playing', kept: false, prev: null, rng: newSeed() };
     fresh = new Set();
     merged = new Set();
     spawn();
@@ -116,7 +128,7 @@
     if (g.state !== 'playing') return;
     fresh = new Set();
     merged = new Set();
-    const prev = { cells: g.cells.slice(), score: g.score };
+    const prev = { cells: g.cells.slice(), score: g.score, rng: g.rng };
     const moved = slide(dir, g.cells, (i, v) => {
       merged.add(i);
       g.score += v;
@@ -134,16 +146,17 @@
     render();
   }
 
-  // One undo per game: back to the board before the last move (that move's
-  // new tile goes too). Works after a game over as well.
-  const canUndo = () => g.undos > 0 && !!g.prev && g.state !== 'reached';
+  // Undo the last move (that move's new tile goes too), any time, but not
+  // twice in a row: undoing clears g.prev, and the next move sets it again.
+  // Works after a game over as well.
+  const canUndo = () => !!g.prev && g.state !== 'reached';
 
   function undo() {
     if (!canUndo()) return;
     g.cells = g.prev.cells;
     g.score = g.prev.score;
+    if (Number.isInteger(g.prev.rng)) g.rng = g.prev.rng;
     g.prev = null;
-    g.undos--;
     g.state = 'playing';
     fresh = new Set();
     merged = new Set();
@@ -212,8 +225,7 @@
     renderStatus();
     renderInfo();
     $('undo').disabled = !canUndo();
-    $('undo-label').textContent = `Undo (${g.undos})`;
-    $('undo').title = g.undos > 0 ? 'Undo your last move (1 per game, Ctrl+Z)' : 'Undo already used this game';
+    $('undo').title = g.prev ? 'Undo your last move (Ctrl+Z)' : 'Make a move to undo it (one undo at a time, Ctrl+Z)';
     document.querySelector('.sheet-win').classList.toggle('scaled', scale);
   }
 
@@ -345,15 +357,15 @@
       <li>Every sum you make adds to your score (shown in the status bar, with your best).</li>
       <li>Reach 2048 to win. Then pick <b>Continue</b> to keep building on the same board, or <b>New game</b>.</li>
       <li>The game ends when the board is full and no two neighbors match.</li>
-      <li>You get one <b>Undo</b> per game (Ctrl+Z). It takes back your last move and the number that appeared after it, even after the game ends.</li>
+      <li><b>Undo</b> (Ctrl+Z) takes back your last move and the number that appeared after it, even after the game ends. You can undo after any move, but not twice in a row: make another move first.</li>
     </ul>
     <h2>Color scale</h2>
     <ul>
-      <li>Turn on <b>Color scale</b> in the toolbar to shade the numbers from green to red by size, like conditional formatting. It's easier to read but less like a plain sheet.</li>
+      <li><b>Color scale</b> in the toolbar shades the numbers from green to red by size, like conditional formatting. It's on to start; turn it off for a plain sheet that looks less like a game.</li>
     </ul>
     <h2>Keyboard</h2>
     <ul>
-      <li>Arrow keys or W A S D move, Ctrl+Z undoes (once per game), F2 starts a new game.</li>
+      <li>Arrow keys or W A S D move, Ctrl+Z undoes your last move, F2 starts a new game.</li>
     </ul>`;
 
   function showHelp() {
@@ -401,8 +413,8 @@
   const saved = read(`${KEY}-game`);
   if (okState(saved)) {
     g = saved;
-    // Games saved before undo existed get their one undo.
-    if (!Number.isInteger(g.undos)) g.undos = 1;
+    delete g.undos; // from when there was one undo per game
+    if (!Number.isInteger(g.rng)) g.rng = newSeed(); // saved before g.rng
     if (!g.prev || !Array.isArray(g.prev.cells) || g.prev.cells.length !== N * N) g.prev = null;
     render();
   } else {

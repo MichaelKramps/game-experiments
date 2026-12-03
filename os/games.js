@@ -65,7 +65,7 @@ const KGGames = (() => {
   const CLASSIC = {
     id: 'classic',
     name: 'Classic Games',
-    games: pick('Minesweeper', 'Sudoku', '2048', 'Chess', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers', 'Word Search', 'Yacht', 'Spades', "The Landlord's Game", 'Solitaire', 'FreeCell', 'Spider Solitaire', 'find words'),
+    games: pick('Minesweeper', 'Sudoku', 'find words', 'Solitaire', 'Spider Solitaire', 'Yacht', '2048', 'Chess', 'FreeCell', 'Spades', "The Landlord's Game", 'Word Search', 'Four in a Row', 'Mancala', 'Reversi', 'Checkers'),
   };
   const FREE = { id: '', name: 'Free Games', page: '/', title: 'Kramps Games: Games That Look Like Work', folders: [KRAMPS, CLASSIC, SPREADSHEET, MULTI, TERMINAL, TASKBOARD] };
   const ROOT = { id: 'games', name: 'Games', folders: [FREE] };
