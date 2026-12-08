@@ -64,10 +64,16 @@ GELID); sizes 55+ are mostly British slang and obscure words (YONKS, BAIRN,
 KRAAL). To change the cutoff, edit `MAX_SIZE` and re-run with a SCOWL
 download (sourceforge.net/projects/wordlist).
 
-**Letter scratchpad.** A panel beside the guesses (or below them on narrow
-screens) shows A–Z. Clicking a letter cycles it neutral → out (red) →
-included → neutral. It's only for the player's notes; the game never fills
-it in. Marks belong to the current game.
+**Letter panel.** A panel beside the guesses (or below them on narrow
+screens) shows A–Z. After each guess the game fills in every letter that
+guess settled: out (red) if the key doesn't have it, included if it does.
+This only repeats what the red letters already showed, so it doesn't change
+the difficulty. It doesn't show how many copies of a letter the key has.
+Letters not yet guessed are still the player's scratchpad: clicking one
+cycles it neutral → out → included → neutral. Filled-in letters can't be
+clicked, and they override any note the player had on that letter. Marks
+belong to the current game. (Until 2026-12-08 the panel was notes only and
+the game never filled it in.)
 
 ## Balance history (all 2026-11-11)
 The 10-guess limit became tolerance. At first the feedback was a LETTERS

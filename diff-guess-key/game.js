@@ -250,19 +250,31 @@ function showPlay(messages = []) {
   input.focus();
 }
 
-// Scratchpad for the player: each letter cycles neutral → out (red) → in.
-// Marks belong to the current game.
+// The letter panel. Letters the guesses have settled are filled in by the
+// game: 'in' if the key has the letter, 'out' if it doesn't. This only repeats
+// what the red letters already showed. The rest are the player's scratchpad:
+// each cycles neutral → out (red) → in. Marks belong to the current game.
 const MARK_CYCLE = { undefined: 'out', out: 'in', in: undefined };
+
+function knownMarks(game) {
+  const known = {};
+  for (const guess of game.guesses) {
+    for (const ch of guess) known[ch] = game.key.includes(ch) ? 'in' : 'out';
+  }
+  return known;
+}
 
 function buildLetterPanel(game) {
   const panel = el('aside', 'letters');
   panel.append(el('div', 'letters-title dim', 'letters'));
   const grid = el('div', 'letters-grid');
+  const known = knownMarks(game);
   for (const ch of 'abcdefghijklmnopqrstuvwxyz') {
     const btn = el('button', 'letter', ch.toUpperCase());
     btn.type = 'button';
+    btn.classList.toggle('known', ch in known);
     const apply = () => {
-      const mark = game.marks?.[ch];
+      const mark = known[ch] ?? game.marks?.[ch];
       btn.classList.toggle('out', mark === 'out');
       btn.classList.toggle('in', mark === 'in');
     };
@@ -271,6 +283,7 @@ function buildLetterPanel(game) {
     btn.addEventListener('mousedown', (e) => e.preventDefault());
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (ch in known) return; // settled by a guess
       game.marks = game.marks || {};
       const next = MARK_CYCLE[game.marks[ch]];
       if (next) game.marks[ch] = next;

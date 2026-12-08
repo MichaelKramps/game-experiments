@@ -152,6 +152,9 @@
 
 .letter:hover { border-color: var(--dim); }
 
+/* Filled in by the game from the guesses; not clickable. */
+.letter.known { cursor: default; }
+
 .letter.in {
   background: var(--fg);
   border-color: var(--fg);
