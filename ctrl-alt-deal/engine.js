@@ -556,11 +556,54 @@ const Engine = (() => {
     return settings.noDraw ? 0 : settings.extraDraw ? 2 : 1;
   }
 
-  function deal(run, rand) {
+  // The tutorial's deal (rig 'tutorial'): reorders a shuffled deck so its
+  // first 5 cards make exactly one pair (the pair plus three other ranks),
+  // and the next 3, which replace those three on the draw, turn it into two
+  // pair (a second pair plus a card of a third rank). The rest stays
+  // shuffled. Leaves the order alone if the deck can't do it, or if the hand
+  // isn't 5 cards, where more dealt cards could add to it.
+  function rigTutorial(run, order) {
+    if (handSize(run) !== SCORED_CARDS) return order;
+    const rankOf = new Map(run.deck.map((c) => [c.id, c.rank]));
+    // Takes `n` cards of one rank not in `avoid`, or null.
+    const sameRank = (pool, n, avoid) => {
+      for (const id of pool) {
+        const rank = rankOf.get(id);
+        if (avoid.has(rank)) continue;
+        const group = pool.filter((x) => rankOf.get(x) === rank).slice(0, n);
+        if (group.length === n) return group;
+      }
+      return null;
+    };
+    const pair = sameRank(order, 2, new Set());
+    if (!pair) return order;
+    const pairRank = rankOf.get(pair[0]);
+    const hand = [...pair];
+    const handRanks = new Set([pairRank]);
+    for (const id of order) {
+      if (hand.length === SCORED_CARDS) break;
+      if (hand.includes(id) || handRanks.has(rankOf.get(id))) continue;
+      handRanks.add(rankOf.get(id));
+      hand.push(id);
+    }
+    if (hand.length < SCORED_CARDS) return order;
+    const pile = order.filter((id) => !hand.includes(id));
+    const second = sameRank(pile, 2, new Set([pairRank]));
+    if (!second) return order;
+    const kicker = pile.find((id) => ![pairRank, rankOf.get(second[0])].includes(rankOf.get(id)));
+    if (kicker === undefined) return order;
+    const top = [...hand, ...second, kicker];
+    return [...top, ...order.filter((id) => !top.includes(id))];
+  }
+
+  // `rig` fixes the deal for the tutorial: 'tutorial' deals exactly one
+  // pair, and replacing the other three cards makes two pair.
+  function deal(run, rand, rig) {
     if (run.phase !== 'bet') throw new Error('Not ready to deal.');
     const s = settingsOf(run);
     const gate = isGateHand(run.hand);
-    const order = shuffle(run.deck.map((c) => c.id), rand);
+    let order = shuffle(run.deck.map((c) => c.id), rand);
+    if (rig === 'tutorial') order = rigTutorial(run, order);
     run.round = {
       double: s.doubleBet && gate, // Double payout: boss hands pay double
       gate,

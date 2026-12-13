@@ -510,3 +510,26 @@ body.no-color .paytable .ups { color: var(--w-fg); }
 .window button:not(:disabled),
 .screen-tabs button,
 #ctx button:not(:disabled) { cursor: pointer; }
+
+/* Tutorial (game.js renderTutorial): a grey shade covers everything but the
+   controls to use next, which get a ring each, and a tip. */
+/* Above the card and payout menus (.ctx, 4000), which some steps light up. */
+.cad-tour { position: fixed; inset: 0; z-index: 4500; pointer-events: none; }
+.cad-tour-shade { position: fixed; inset: 0; width: 100%; height: 100%; }
+.cad-tour-shade path { fill: rgba(0, 0, 0, 0.55); pointer-events: auto; }
+.cad-tour-rings > div { position: fixed; border: 2px solid #fff; border-radius: 8px; box-shadow: 0 0 0 3px var(--w-accent); }
+.cad-tour-tip {
+  position: fixed;
+  pointer-events: auto;
+  max-width: 280px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--w-bg);
+  color: var(--w-fg);
+  box-shadow: var(--w-shadow);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.cad-tour-tip p { margin: 0; }
+.cad-tour-tip button { display: block; margin: 8px 0 0 auto; }
+.cad-tour-tip button[hidden] { display: none; }

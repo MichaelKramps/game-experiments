@@ -232,7 +232,30 @@ Achievements are checked after every draw and purchase. A newly earned one pops 
 ## Open questions
 
 - **Balance.** Face and Flush Five decks win almost every run under fixed payouts, difficulty barely changes win rates, level 3 ($250) is steep for big decks and the Straight deck stalls at level 2 (see Bosses). The current rules (payout shop, bankroll carried over, no prizes) haven't been simulated. The simulator lives outside the repo.
-- **Onboarding.** Probably a short first-run walkthrough of one hand and one shop purchase. Not built; content to be agreed first.
+- **Onboarding.** A tutorial is being built step by step (started 2026-12-13); see Tutorial.
+
+## Tutorial
+
+A first-time player is led through their first hand, their first shop purchases and the Account window. Each step greys out the whole screen except the controls to use next, which get a ring each, plus a short tip; clicks and keys elsewhere are blocked. Steps that ask for an action move on by themselves once it's done; steps that only explain have a Next button in the tip.
+
+- **Who gets it:** a fresh run (no hands played) for a player who hasn't finished it. Players from before the tutorial (a run under way or any achievement earned) are marked as done. Starting a new run before finishing it starts it again. There's no way to skip it.
+- **Saving:** the step in progress is saved on the run (`run.tutorial`), so a reload resumes it. `localStorage['ctrl-alt-deal-tutorial']` is `'done'` once it's finished.
+- **Not random while it runs** (`rig: 'tutorial'` in `engine.js` `deal`): the shuffled deck is reordered so the first deal is exactly one pair (the pair plus three other ranks), and the next three cards, which replace those three, make it two pair (a second pair plus a card of a third rank). The rest stays shuffled. The hand pays $40. The second hand (step 11) is random.
+- **Highlights** (`renderTutorial` / `tickTutorial` / `placeTutorial` in `game.js`): an SVG shade with a hole per target; clicks pass through the holes only. Each hole's margin stays under half the gap to the nearest other target, so neighbouring cards never share a hole that would uncover a card between them. It sits above the card and payout menus (z-index 4500 vs 4000), since some steps light a menu item. It re-checks the page every animation frame and right after every click and key, so menus that open without a full render are lit at once.
+- **Phones:** the Account steps switch to the Account screen, and the last Deal step switches back to Cards.
+
+Steps (`TUTORIAL_ORDER`; tip wording is placeholder):
+1. **deal**: Deal. "Click Deal to deal your first hand." The deal is one pair.
+2. **select**: the three cards that aren't part of the pair. "You have a pair. Click the other three cards to replace them." Moves on once exactly those three are marked.
+3. **draw**: the Draw button ("Draw 3"). "Click Draw 3 to swap them for new cards." The draw makes two pair.
+4. **payout**: the result banner and Edit deck. "Two pair! You get paid for the two pair and the pair inside it. Click Edit deck to spend your winnings."
+5. **upgrade**: Increase Hand Payout ("Click Increase Hand Payout to make a hand pay more."), then, with its list open, the Pair row ("Choose Pair. Every hand with a pair in it, like two pair or a full house, pays more too."). Moves on once Pair is upgraded, and closes the list.
+6. **duplicate**: the ace of spades ("Now click the ace of spades."), then, with its menu open, Duplicate ("Click Duplicate. The more copies of a card your deck has, the more often it comes up."). Moves on after the purchase.
+7. **bankroll**: the Bankroll row. "Bankroll is the money you have to spend in the shop." Next.
+8. **needed**: the $ needed row. "This shows how much money you must earn to complete this level. It increases after each boss." Next.
+9. **progress**: the Progress row. "There are 8 levels, and each level is 5 hands." Next.
+10. **boss**: the Boss row. "The last hand of each level is the boss, which adds random cards to your deck. If you haven't earned enough $ after the boss hand, the run is over." Next.
+11. **deal2**: Deal. "Click Deal to play your next hand." Dealing ends the tutorial; the hand is random. (Moved after the Account rows on 2026-12-13.)
 
 ## Implementation (first build, 2026-10-26)
 
@@ -248,6 +271,7 @@ Decisions made while building, beyond the definition above:
 - **Hand selection:** in Hand a click toggles whether a card will be replaced; the Draw button shows the count ("Draw 2"), and reads "Keep hand" when nothing is selected. The marks are saved with the run. In Deck a click selects one card (click again to unselect).
 - **Card menu:** selecting a card in Deck opens its shop menu just under it: Duplicate, Change to each other suit, any optional tools chosen for the run, and Delete permanently, each with its price. Items you can't use are greyed out, with the reason under them. Clicking the card again, clicking elsewhere or Escape closes it; right-click / long-press opens the same menu. (Changed 2026-11-06: Delete card, Duplicate card and Change suit used to be toolbar buttons.)
 - **Shop buttons:** in Deck the toolbar shows "Increase Hand Payout" (prices per hand in its list; "Payout" on phones), plus Rank up, Rank down, Split and Add 2x when chosen for the run, in place of Draw.
+- **How to play:** a Notes-style window (`how-to-play.txt`) with five lines of rules, opened by the How to play button at the foot of the Account window. Until 2026-12-13 it also opened by itself on a first visit (`ctrl-alt-deal-how-to-seen`); that was dropped to make way for a tutorial.
 - **Help banner:** the how-to text at the top of the Cards window (the shop hint, and the replace instructions during a hand) has an × that hides it until the page is reloaded. Hand results and run over still show. Not saved, so a fresh visit shows the help again.
 - **Money format:** amounts under $1M show in full ($163,840); from $1M up they're shortened to three significant digits with M, B, T or Q ($1.23M, $48.3B), rounded down so the bankroll never looks bigger than it is.
 - **Hand order:** Hand and the Account window's last hand are shown strongest first (aces left, 2s right), not in deal order.

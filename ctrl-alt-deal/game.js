@@ -12,6 +12,7 @@
 (() => {
   const SAVE_KEY = 'ctrl-alt-deal-run';
   const PROFILE_KEY = 'ctrl-alt-deal-profile';
+  const TUTORIAL_KEY = 'ctrl-alt-deal-tutorial'; // 'done' once the tutorial is finished
   const LONG_PRESS_MS = 500;
   const E = Engine;
 
@@ -83,6 +84,7 @@
 
   let profile = loadProfile(); // { earned: [achievement ids], setup: last settings chosen }
   let run = load();
+  startTutorial();
   let folder = run.phase === 'hold' ? 'hand' : 'deck';
   let selected = new Set();
   // Whether the Deck folder has been opened since the last hand paid out: until
@@ -105,7 +107,6 @@
   });
   let helpHidden = false; // the banner's how-to text, dismissed until the page reloads
 
-  const HOW_TO_KEY = 'ctrl-alt-deal-how-to-seen'; // the how-to note opens by itself only on a first visit
 
   // -------------------------------------------------------------------------
   // Saving
@@ -548,8 +549,272 @@
     renderAccount();
     renderCards();
     renderScreens();
+    renderTutorial();
     syncAchievements();
     save();
+  }
+
+  // -------------------------------------------------------------------------
+  // Tutorial: leads a first-time player through their first actions. Each
+  // step greys out the screen except the things to use next. The step in
+  // progress is saved on the run (run.tutorial), so a reload resumes it, and
+  // localStorage[TUTORIAL_KEY] is 'done' once it's finished. While it runs,
+  // the first hand isn't random: the deal is one pair and the draw makes two
+  // pair (engine.js rigTutorial).
+
+  // Each step lights up `targets()` (elements) and shows `text()` beside
+  // them. A step the player completes by doing something has `done()`, and
+  // `after()` tidies up when it's met; a step that only explains has a
+  // `button` in the tip instead. `screen` is the window phones should show.
+  const acctRow = (id) => () => [$(id).closest('.acct-row')];
+  const menuOpen = () => !$('ctx').hidden;
+  const TUTORIAL_ORDER = ['deal', 'select', 'draw', 'payout', 'upgrade', 'duplicate', 'bankroll', 'needed', 'progress', 'boss', 'deal2'];
+  const TUTORIAL_STEPS = {
+    deal: {
+      targets: () => [$('deal')],
+      text: () => 'Click Deal to deal your first hand.',
+      done: () => run.phase === 'hold',
+    },
+    select: {
+      targets: () => tutorialSingles().map((id) => $('view').querySelector(`[data-card="${id}"]`)),
+      text: () => 'You have a pair. Click the other three cards to replace them.',
+      done: () => run.phase === 'hold' && sameIds(run.round.trashed, tutorialSingles()),
+    },
+    draw: {
+      targets: () => [$('tool-draw')],
+      text: () => 'Click Draw 3 to swap them for new cards.',
+      done: () => run.phase !== 'hold',
+    },
+    payout: {
+      targets: () => [$('banner'), $('tool-draw')],
+      text: () => 'Two pair! You get paid for the two pair and the pair inside it. Click Edit deck to spend your winnings.',
+      done: () => run.phase === 'bet' && folder === 'deck',
+    },
+    upgrade: {
+      targets: () => (payoutMenuOpen ? [$('ctx').querySelector(`button[data-i="${E.HANDS.findIndex((h) => h.id === 'pair')}"]`)] : [$('tool-payout')]),
+      text: () =>
+        payoutMenuOpen
+          ? 'Choose Pair. Every hand with a pair in it, like two pair or a full house, pays more too.'
+          : 'Click Increase Hand Payout to make a hand pay more.',
+      done: () => (run.upgrades.pair || 0) > 0,
+      after: () => setTimeout(hideMenu), // after the menu item's own redraw, which reopens it
+    },
+    duplicate: {
+      targets: () => {
+        const ace = aceOfSpades();
+        return menuOpen() && selected.has(ace) ? [$('ctx').querySelector('button[data-i="0"]')] : [$('view').querySelector(`[data-card="${ace}"]`)];
+      },
+      text: () =>
+        menuOpen()
+          ? 'Click Duplicate. The more copies of a card your deck has, the more often it comes up.'
+          : 'Now click the ace of spades.',
+      done: () => run.bought.duplicate > 0 || aceOfSpades() === undefined,
+      after: () => {
+        hideMenu();
+        selected.clear();
+      },
+    },
+    bankroll: {
+      targets: acctRow('bankroll'),
+      screen: 'account',
+      text: () => 'Bankroll is the money you have to spend in the shop.',
+      button: 'Next',
+    },
+    needed: {
+      targets: acctRow('earned'),
+      screen: 'account',
+      text: () => 'This shows how much money you must earn to complete this level. It increases after each boss.',
+      button: 'Next',
+    },
+    progress: {
+      targets: acctRow('stage'),
+      screen: 'account',
+      text: () => `There are ${E.LEVELS} levels, and each level is ${E.HANDS_PER_LEVEL} hands.`,
+      button: 'Next',
+    },
+    boss: {
+      targets: acctRow('boss'),
+      screen: 'account',
+      text: () => "The last hand of each level is the boss, which adds random cards to your deck. If you haven't earned enough $ after the boss hand, the run is over.",
+      button: 'Next',
+    },
+    // The last step: dealing the next hand finishes the tutorial.
+    deal2: {
+      targets: () => [$('deal')],
+      screen: 'cards',
+      text: () => 'Click Deal to play your next hand.',
+      done: () => run.phase === 'hold',
+    },
+  };
+
+  // The dealt cards that aren't part of the pair: the ones whose rank shows once.
+  function tutorialSingles() {
+    const ids = run.round?.cards || [];
+    const count = {};
+    for (const id of ids) count[E.cardById(run, id).rank] = (count[E.cardById(run, id).rank] || 0) + 1;
+    return ids.filter((id) => count[E.cardById(run, id).rank] === 1);
+  }
+
+  function aceOfSpades() {
+    return run.deck.find((c) => c.rank === 14 && c.suit === 'S')?.id;
+  }
+
+  function sameIds(a, b) {
+    return a.length === b.length && a.every((id) => b.includes(id));
+  }
+
+  function tutorialDone() {
+    try {
+      return localStorage.getItem(TUTORIAL_KEY) === 'done';
+    } catch {
+      return true; // storage unavailable: don't trap the player in it
+    }
+  }
+
+  function finishTutorial() {
+    delete run.tutorial;
+    try {
+      localStorage.setItem(TUTORIAL_KEY, 'done');
+    } catch {
+      // storage unavailable — nothing to remember it in
+    }
+  }
+
+  // On load: a fresh run for someone who hasn't done the tutorial starts it.
+  // Players from before the tutorial existed (a run already under way, or
+  // achievements earned) count as having done it.
+  function startTutorial() {
+    if (tutorialDone() || run.tutorial) return;
+    if (run.handsPlayed > 0 || run.phase !== 'bet' || profile.earned.length) finishTutorial();
+    else run.tutorial = 'deal';
+  }
+
+  // Moves to the step after this one, or finishes the tutorial after the last.
+  function nextTutorialStep() {
+    const step = TUTORIAL_STEPS[run.tutorial];
+    step?.after?.();
+    const next = TUTORIAL_ORDER[TUTORIAL_ORDER.indexOf(run.tutorial) + 1];
+    if (next) run.tutorial = next;
+    else {
+      finishTutorial();
+      if (KG.os() === 'phone') screen = 'cards';
+    }
+  }
+
+  const tour = { el: null, raf: 0, targets: [], step: null };
+
+  // Called on every render. The tutorial then follows the page every frame
+  // (menus open and close, cards get selected and windows move without a
+  // full render), moving on as soon as a step is done.
+  function renderTutorial() {
+    if (!TUTORIAL_STEPS[run.tutorial]) return hideTutorial();
+    if (!tour.el) {
+      tour.el = document.createElement('div');
+      tour.el.className = 'cad-tour';
+      tour.el.innerHTML =
+        '<svg class="cad-tour-shade" aria-hidden="true"><path fill-rule="evenodd"/></svg><div class="cad-tour-rings"></div>' +
+        '<div class="cad-tour-tip" role="status"><p></p><button class="kg-btn kg-primary" type="button" hidden></button></div>';
+      tour.el.querySelector('.cad-tour-tip button').addEventListener('click', () => {
+        nextTutorialStep();
+        render();
+      });
+      document.body.append(tour.el);
+      document.addEventListener('keydown', tourKeys, true);
+      // Also right after every click and key, once the page has handled it,
+      // so a menu that just opened is lit at once.
+      document.addEventListener('click', tourSoon, true);
+      document.addEventListener('keyup', tourSoon, true);
+      const follow = () => {
+        tickTutorial();
+        if (tour.el) tour.raf = requestAnimationFrame(follow);
+      };
+      tour.raf = requestAnimationFrame(follow);
+    }
+    tickTutorial();
+  }
+
+  function tickTutorial() {
+    let step = TUTORIAL_STEPS[run.tutorial];
+    let moved = false;
+    while (step?.done?.()) {
+      nextTutorialStep();
+      step = TUTORIAL_STEPS[run.tutorial];
+      moved = true;
+    }
+    if (moved) return render(); // saves, and redraws for the new step
+    if (!step) return hideTutorial();
+    if (step.screen && KG.os() === 'phone' && screen !== step.screen) showScreen(step.screen);
+
+    const tip = tour.el.querySelector('.cad-tour-tip');
+    const button = tip.querySelector('button');
+    const text = step.text();
+    if (tip.firstChild.textContent !== text) tip.firstChild.textContent = text;
+    button.hidden = !step.button;
+    button.textContent = step.button || '';
+    tour.targets = step.targets().filter(Boolean);
+    if (tour.step !== run.tutorial) (step.button ? button : tour.targets[0])?.focus?.();
+    tour.step = run.tutorial;
+    placeTutorial();
+  }
+
+  // Greys out the screen with a hole over each target, which stays visible
+  // and clickable (the shade's holes let clicks through). Each hole is the
+  // target plus a margin, kept under half the gap to the nearest other
+  // target so holes never overlap, since an overlap would uncover whatever
+  // sits between them. The tip goes under the targets, or above them near
+  // the bottom of the screen.
+  function placeTutorial() {
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const rects = tour.targets.map((t) => t.getBoundingClientRect()).filter((r) => r.width && r.height);
+    let pad = 6;
+    for (let i = 0; i < rects.length; i++) {
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i];
+        const b = rects[j];
+        const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
+        pad = Math.min(pad, Math.max(0, Math.floor(gap / 2) - 1));
+      }
+    }
+    const holes = rects.map((r) => ({ l: r.left - pad, t: r.top - pad, r: r.right + pad, b: r.bottom + pad }));
+    const [shade, rings, tip] = tour.el.children;
+    shade.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    shade.firstChild.setAttribute('d', `M0 0H${vw}V${vh}H0Z` + holes.map((h) => `M${h.l} ${h.t}H${h.r}V${h.b}H${h.l}Z`).join(''));
+    while (rings.children.length < holes.length) rings.append(document.createElement('div'));
+    while (rings.children.length > holes.length) rings.lastChild.remove();
+    holes.forEach((h, i) => Object.assign(rings.children[i].style, { left: `${h.l}px`, top: `${h.t}px`, width: `${h.r - h.l}px`, height: `${h.b - h.t}px` }));
+    tip.hidden = !holes.length;
+    if (!holes.length) return;
+    const all = { l: Math.min(...holes.map((h) => h.l)), t: Math.min(...holes.map((h) => h.t)), b: Math.max(...holes.map((h) => h.b)) };
+    const below = all.b + 10 + tip.offsetHeight < vh;
+    tip.style.top = `${below ? all.b + 10 : Math.max(8, all.t - 10 - tip.offsetHeight)}px`;
+    tip.style.left = `${Math.min(Math.max(8, all.l), vw - tip.offsetWidth - 8)}px`;
+  }
+
+  function tourSoon() {
+    setTimeout(() => tour.el && tickTutorial());
+  }
+
+  function hideTutorial() {
+    if (!tour.el) return;
+    cancelAnimationFrame(tour.raf);
+    document.removeEventListener('keydown', tourKeys, true);
+    document.removeEventListener('click', tourSoon, true);
+    document.removeEventListener('keyup', tourSoon, true);
+    tour.el.remove();
+    tour.el = null;
+    tour.targets = [];
+    tour.step = null;
+  }
+
+  // While a step is showing, keys only reach the highlighted controls and
+  // the tip's button.
+  function tourKeys(e) {
+    const tipButton = tour.el?.querySelector('.cad-tour-tip button');
+    if ([...tour.targets, tipButton].some((t) => t && t.contains(e.target))) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === 'Tab') (tipButton && !tipButton.hidden ? tipButton : tour.targets[0])?.focus?.();
   }
 
   // -------------------------------------------------------------------------
@@ -562,7 +827,7 @@
 
   function dealHand() {
     if (run.phase !== 'bet') return;
-    E.deal(run);
+    E.deal(run, undefined, run.tutorial === 'deal' ? 'tutorial' : undefined);
     fresh = new Set(run.round.cards);
     folder = 'hand';
     selected.clear();
@@ -663,6 +928,7 @@
     if (!deck) return;
     profile.setup = { ...setupSettings(), deck };
     run = E.newRun(setupSettings());
+    if (!tutorialDone()) run.tutorial = 'deal'; // left part-way: start it again
     folder = 'deck';
     selected.clear();
     fresh.clear();
@@ -1119,7 +1385,8 @@
   });
 
   // -------------------------------------------------------------------------
-  // How to play: a Notes window with the rules you need to start
+  // How to play: a Notes window with the rules you need to start. It opens
+  // only from the How to play button in the Account window.
 
   const HOW_TO = `
     <h1>How to play Ctrl+Alt+Deal</h1>
@@ -1135,11 +1402,6 @@
     if (modalOpen) return;
     modalOpen = true;
     hideMenu();
-    try {
-      localStorage.setItem(HOW_TO_KEY, '1');
-    } catch {
-      // storage unavailable — it shows again next visit
-    }
     const wrap = document.createElement('div');
     wrap.className = 'kg-modal cad-howto';
     wrap.innerHTML = `<div class="window kg-dialog" role="dialog" aria-modal="true" aria-labelledby="cad-howto-title">
@@ -1204,12 +1466,4 @@
 
   KG.onChange(render);
   render();
-
-  let seenHowTo = false;
-  try {
-    seenHowTo = localStorage.getItem(HOW_TO_KEY) === '1';
-  } catch {
-    // storage unavailable — treat it as a first visit
-  }
-  if (!seenHowTo) showHowTo();
 })();
