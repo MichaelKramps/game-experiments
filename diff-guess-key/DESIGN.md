@@ -18,19 +18,24 @@ committed).
 
 ## Screens
 - **Play** (the default screen). The tolerance bar, the guess table, the key
-  prompt and the letter scratchpad. The status bar's right side shows the
+  prompt and the letter panel. The prompt (`5-letter key>`) shows five underlines, one
+  per letter, so the key's length is visible as you type (added 2026-12-13). The status bar's right side shows the
   current streak (`streak 0` included). Actions: **Submit - Enter**,
   **Rules - Tab**. A game in progress is resumed on load.
 - **Rules.** The rules text, written by Kramps (`RULES` in `game.js`).
   Action: **Play - Tab**, back to the game in progress.
 - **End.** Shows the guess table and either KEY ACCEPTED (key and tolerance
-  left) or ACCESS DENIED (the right answer), plus the win/streak stats.
+  left, with KEY ACCEPTED and the key in green) or ACCESS DENIED (the right
+  answer), plus the win/streak stats. Under the key, either way, a green
+  clickable "play again? press Enter" line starts the next round.
   Action: **Play Again - Enter**, which starts a new key.
 
 (A separate start screen with Play - Enter / Rules - Tab was tried briefly
 on 2026-11-11 and dropped in favour of opening straight into the game.)
 
 All actions are listed in the footer as "Label - Key" and can be clicked.
+They're color coded (added 2026-12-13): pink for Submit and Play, amber for
+Rules, and green for Play Again, so the footer turns green when a round ends.
 
 ## Rules
 The key is a common English word of exactly 5 letters, picked at random from

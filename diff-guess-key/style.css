@@ -7,6 +7,7 @@
   --faint: var(--t-faint);
   --warn: var(--t-warn);
   --bad: var(--t-bad);
+  --ok: var(--t-ok);
 }
 
 #term {
@@ -70,10 +71,32 @@
 
 #hints button:hover { color: var(--fg); }
 
+/* Footer controls are color coded (game.js setHints): pink to play or
+   submit, amber for the rules, green once a round is over. */
+#hints .hint-play { color: var(--t-pink); }
+#hints .hint-info { color: var(--t-warn); }
+#hints .hint-done { color: var(--t-ok); }
+#hints .hint-play:hover,
+#hints .hint-info:hover,
+#hints .hint-done:hover { text-decoration: underline; }
+
 .line { white-space: pre-wrap; }
 .dim { color: var(--dim); }
 .warn { color: var(--warn); }
 .bad { color: var(--bad); }
+.ok { color: var(--ok); }
+
+/* End screen: "play again? press Enter", under the key. */
+.again {
+  display: block;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.again:hover { text-decoration: underline; }
 .gap { height: 1em; }
 
 /* decrypt screen: guesses on the left, letter scratchpad on the right */
@@ -112,13 +135,20 @@
   gap: 1ch;
 }
 
+/* Five underlines, one under each letter slot, so the key's length shows.
+   Each slot is 1.5ch wide (a 1ch letter plus 0.5ch letter-spacing) with a
+   1ch line under the letter. The extra 0.5ch of width leaves room for the
+   caret after the fifth letter. */
 .prompt input {
-  flex: 1;
-  min-width: 0;
+  flex: none;
+  width: 8ch;
+  padding: 0 0 2px;
   font: inherit;
+  letter-spacing: 0.5ch;
   color: var(--fg);
-  background: transparent;
+  background: repeating-linear-gradient(to right, var(--dim) 0 1ch, transparent 1ch 1.5ch) left bottom / 7.5ch 1px no-repeat;
   border: none;
+  border-radius: 0;
   outline: none;
   caret-color: var(--fg);
   text-transform: uppercase;

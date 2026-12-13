@@ -146,11 +146,13 @@ function setStatus(right) {
   });
 }
 
-// Each hint is [label, key, action], shown as "Label - Key" and clickable.
+// Each hint is [label, key, action, tone], shown as "Label - Key" and
+// clickable. The tone colors it (style.css): 'play' for actions that go on
+// with the game, 'info' for the rules, 'done' for the end of a round.
 function setHints(hints) {
   hintsEl.replaceChildren(
-    ...hints.map(([label, key, action]) => {
-      const btn = el('button', '', `${label} - ${key}`);
+    ...hints.map(([label, key, action, tone]) => {
+      const btn = el('button', tone ? `hint-${tone}` : '', `${label} - ${key}`);
       btn.addEventListener('click', () => action());
       return btn;
     }),
@@ -189,7 +191,7 @@ function showRules() {
   screen = 'rules';
   redraw = showRules;
   setStatus('');
-  setHints([['Play', 'Tab', showPlay]]);
+  setHints([['Play', 'Tab', showPlay, 'play']]);
   viewEl.replaceChildren(
     line(shell('diff --help'), 'dim'),
     gap(),
@@ -206,8 +208,8 @@ function showPlay(messages = []) {
 
   setStatus(`streak ${saved.stats.streak}`);
   setHints([
-    ['Submit', 'Enter', () => submitGuess(viewEl.querySelector('.prompt input')?.value ?? '')],
-    ['Rules', 'Tab', showRules],
+    ['Submit', 'Enter', () => submitGuess(viewEl.querySelector('.prompt input')?.value ?? ''), 'play'],
+    ['Rules', 'Tab', showRules, 'info'],
   ]);
 
   const nodes = [
@@ -226,7 +228,7 @@ function showPlay(messages = []) {
   input.autocapitalize = 'off';
   input.spellcheck = false;
   input.maxLength = KEY_LEN;
-  prompt.append(el('span', '', 'key>'), input);
+  prompt.append(el('span', '', `${KEY_LEN}-letter key>`), input);
   nodes.push(prompt);
 
   input.addEventListener('keydown', (e) => {
@@ -336,16 +338,20 @@ function showEnd(game, won) {
   screen = 'end';
   redraw = () => showEnd(game, won);
   setStatus(won ? 'DECRYPTED' : 'LOCKED OUT');
-  setHints([['Play Again', 'Enter', showPlay]]);
+  setHints([['Play Again', 'Enter', showPlay, 'done']]);
   const key = game.key.toUpperCase();
+  // Under the key, a clickable prompt to start the next round (Enter works too).
+  const again = el('button', 'again ok', 'play again? press Enter');
+  again.type = 'button';
+  again.addEventListener('click', () => showPlay());
   viewEl.replaceChildren(
     line(shell(COMMAND), 'dim'),
     gap(),
     guessTable(game),
     gap(),
     ...(won
-      ? [line('KEY ACCEPTED.'), line(`key: ${key}`), line(`tolerance left: ${toleranceLeft(game)}/${TOLERANCE}`, 'dim')]
-      : [line('ACCESS DENIED — tolerance exhausted.', 'bad'), line(`the key was: ${key}`)]),
+      ? [line('KEY ACCEPTED.', 'ok'), line(`key: ${key}`, 'ok'), again, gap(), line(`tolerance left: ${toleranceLeft(game)}/${TOLERANCE}`, 'dim')]
+      : [line('ACCESS DENIED — tolerance exhausted.', 'bad'), line(`the key was: ${key}`), again]),
     gap(),
     statsLine(),
   );
